@@ -1,0 +1,87 @@
+
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.results-table {
+  width: 100%;
+  overflow-x: auto;
+  @include custom-scrollbar;
+  
+  &__container {
+    @include card;
+    margin-top: $spacing-lg;
+  }
+  
+  &__header {
+    @include flex-between;
+    margin-bottom: $spacing-md;
+    padding-bottom: $spacing-sm;
+    border-bottom: 1px solid $color-border;
+  }
+  
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+  }
+  
+  &__meta {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+  
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: $font-size-sm;
+  }
+  
+  &__thead {
+    background-color: $color-bg-tertiary;
+  }
+  
+  &__th {
+    padding: $spacing-sm $spacing-md;
+    text-align: left;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    border-bottom: 2px solid $color-border;
+    white-space: nowrap;
+  }
+  
+  &__tbody {
+    tr {
+      border-bottom: 1px solid $color-border;
+      transition: background-color $transition-fast;
+      
+      &:hover {
+        background-color: $color-bg-tertiary;
+      }
+      
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+  
+  &__td {
+    padding: $spacing-sm $spacing-md;
+    color: $color-text-secondary;
+    word-break: break-word;
+  }
+  
+  &__empty {
+    padding: $spacing-xl;
+    text-align: center;
+    color: $color-text-muted;
+  }
+  
+  &__error {
+    padding: $spacing-lg;
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: $radius-md;
+    color: $color-danger;
+  }
+}
+
+

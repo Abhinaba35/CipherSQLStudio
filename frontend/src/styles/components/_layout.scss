@@ -1,0 +1,113 @@
+
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.header {
+  background-color: $color-bg-secondary;
+  border-bottom: 1px solid $color-border;
+  padding: $spacing-md 0;
+  position: sticky;
+  top: 0;
+  z-index: $z-index-sticky;
+  backdrop-filter: blur(10px);
+  background-color: rgba(30, 41, 59, 0.9);
+  
+  &__container {
+    
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 $spacing-md;
+    @include flex-between;
+    
+    @include respond-to(sm) {
+      padding: 0 $spacing-lg;
+    }
+    
+    @include respond-to(lg) {
+      padding: 0 $spacing-xl;
+    }
+  }
+  
+  &__logo {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    @include flex-center;
+    gap: $spacing-sm;
+    text-decoration: none;
+    
+    &:hover {
+      color: $color-primary-light;
+    }
+  }
+  
+  &__nav {
+    @include flex-center;
+    gap: $spacing-md;
+  }
+}
+
+.main {
+  min-height: calc(100vh - 80px);
+  padding: $spacing-lg 0;
+  
+  @include respond-to(md) {
+    padding: $spacing-xl 0;
+  }
+}
+
+.footer {
+  background-color: $color-bg-secondary;
+  border-top: 1px solid $color-border;
+  padding: $spacing-lg 0;
+  margin-top: $spacing-3xl;
+  text-align: center;
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+}
+
+// Grid Layouts
+.grid {
+  display: grid;
+  gap: $spacing-lg;
+  
+  &--2-col {
+    grid-template-columns: 1fr;
+    
+    @include respond-to(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  &--3-col {
+    grid-template-columns: 1fr;
+    
+    @include respond-to(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @include respond-to(lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+// Split Layout (Editor + Results)
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-lg;
+  height: calc(100vh - 200px);
+  
+  @include respond-to(lg) {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  &__panel {
+    @include flex-column;
+    overflow: hidden;
+  }
+}
+
+

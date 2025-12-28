@@ -1,0 +1,32 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.sql-editor {
+  width: 100%;
+  height: 100%;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  overflow: hidden;
+  
+  &__container {
+    width: 100%;
+    height: 400px;
+    
+    @include respond-to(md) {
+      height: 500px;
+    }
+  }
+  
+  
+  :global(.monaco-editor) {
+    .monaco-editor-background {
+      background-color: $color-bg-secondary !important;
+    }
+    
+    .margin {
+      background-color: $color-bg-secondary !important;
+    }
+  }
+}
+
+

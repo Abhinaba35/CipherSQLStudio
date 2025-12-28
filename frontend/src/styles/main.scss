@@ -1,0 +1,154 @@
+@use './variables' as *;
+@use './mixins' as *;
+@use './components/button' as *;
+@use './components/card' as *;
+@use './components/assignment-card' as *;
+@use './components/sql-editor' as *;
+@use './components/results-table' as *;
+@use './components/hint-panel' as *;
+@use './components/layout' as *;
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-family-primary;
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+  color: $color-text-primary;
+  background-color: $color-bg-primary;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  color: $color-text-primary;
+}
+
+h1 {
+  font-size: $font-size-3xl;
+  
+  @include respond-to(md) {
+    font-size: 2.25rem; // 36px
+  }
+}
+
+h2 {
+  font-size: $font-size-2xl;
+  
+  @include respond-to(md) {
+    font-size: 1.875rem; // 30px
+  }
+}
+
+h3 {
+  font-size: $font-size-xl;
+}
+
+// Links
+a {
+  color: $color-primary;
+  text-decoration: none;
+  transition: color $transition-base;
+  
+  &:hover {
+    color: $color-primary-light;
+  }
+}
+
+
+code {
+  font-family: $font-family-mono;
+  font-size: 0.9em;
+  padding: 0.125rem 0.25rem;
+  background-color: $color-bg-tertiary;
+  border-radius: $radius-sm;
+  color: $color-text-primary;
+}
+
+pre {
+  font-family: $font-family-mono;
+  padding: $spacing-md;
+  background-color: $color-bg-secondary;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  overflow-x: auto;
+  @include custom-scrollbar;
+  
+  code {
+    background: none;
+    padding: 0;
+  }
+}
+
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
+  
+  @include respond-to(sm) {
+    padding: 0 $spacing-lg;
+  }
+  
+  @include respond-to(lg) {
+    padding: 0 $spacing-xl;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+
+.input,
+textarea.input,
+select.input {
+  @include input-base;
+}
+
+textarea.input {
+  resize: vertical;
+  min-height: 100px;
+}
+
+select.input {
+  cursor: pointer;
+}
+
+label {
+  display: block;
+  margin-bottom: $spacing-xs;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+small {
+  display: block;
+  margin-top: $spacing-xs;
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+}
+

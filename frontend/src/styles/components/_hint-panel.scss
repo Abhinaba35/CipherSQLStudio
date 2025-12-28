@@ -1,0 +1,40 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.hint-panel {
+  @include card;
+  margin-top: $spacing-lg;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+  border-color: $color-primary;
+  
+  &__header {
+    @include flex-between;
+    margin-bottom: $spacing-md;
+  }
+  
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+    @include flex-center;
+    gap: $spacing-sm;
+  }
+  
+  &__icon {
+    font-size: $font-size-xl;
+  }
+  
+  &__content {
+    color: $color-text-secondary;
+    line-height: $line-height-relaxed;
+    white-space: pre-wrap;
+  }
+  
+  &__loading {
+    @include flex-center;
+    padding: $spacing-xl;
+    color: $color-text-muted;
+  }
+}
+
+
